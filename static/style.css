@@ -1,0 +1,174 @@
+:root {
+    /* حالت لایت مود: آبی کمرنگ مدرن */
+    --bg-1: #e0f2fe; 
+    --bg-2: #bae6fd;
+    --box-bg: rgba(255, 255, 255, 0.018);
+    --box-border: rgba(255, 255, 255, 0.5);
+    --text-color: #1e293b;
+    --subtitle-color: #104590;
+    --input-bg: rgba(255, 255, 255, 0.6);
+    --input-text: #040811;
+}
+
+body.dark-mode {
+    /* حالت دارک مود */
+    --bg-1: #0f172a; 
+    --bg-2: #1e293b;
+    --box-bg: rgba(255, 255, 255, 0.025);
+    --box-border: rgba(255, 255, 255, 0.484);
+    --text-color: #ffffff;
+    --subtitle-color: #639be8;
+    --input-bg: rgba(190, 170, 170, 0.08);
+    --input-text: #ffffffd2;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Vazirmatn', sans-serif;
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    transition: background 0.5s ease, color 0.5s ease;
+    overflow: hidden;
+}
+
+/* دکمه تغییر تم */
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    background: var(--box-bg);
+    border: 1px solid var(--box-border);
+    padding: 12px;
+    border-radius: 50%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-color);
+    font-size: 18px;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.login-box {
+    background: var(--box-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--box-border);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    color: var(--text-color);
+    text-align: center;
+    transition: all 0.5s ease;
+}
+
+.login-box h2 {
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    color: #d97408;
+}
+
+body.dark-mode .login-box h2 {
+    color: #ff8d22;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--subtitle-color);
+    margin-bottom: 30px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--subtitle-color);
+    font-size: 16px;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    background: var(--input-bg);
+    border: 1px solid var(--box-border);
+    border-radius: 10px;
+    color: var(--input-text);
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.input-group select option {
+    background: var(--bg-1);
+    color: var(--input-text);
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: #feb026;
+    box-shadow: 0 0 10px rgba(254, 176, 38, 0.3);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: #f5c013;
+    border: none;
+    border-radius: 10px;
+    color: #131d34;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(254, 176, 38, 0.2);
+}
+
+.login-btn:hover {
+    background: #d97706;
+    color: white;
+    transform: translateY(-2px);
+}
+.toggle-auth {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--subtitle-color);
+}
+
+.toggle-auth a {
+    color: #feb026;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.toggle-auth a:hover {
+    text-decoration: underline;
+    color: #d97706;
+}
+
+body:not(.dark-mode) .toggle-auth a {
+    color: #0284c7; /* رنگ آبی برای لایت مود */
+}
+body:not(.dark-mode) .toggle-auth a:hover {
+    color: #0369a1;
+}

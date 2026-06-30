@@ -1,0 +1,201 @@
+:root {
+    /* تم روشن پیش‌فرض:ی */
+    --bg-1: #f0f9ff; 
+    --bg-2: #e0f2fe;
+    --sidebar-bg: rgba(255, 255, 255, 0.6);
+    --box-bg: rgba(255, 255, 255, 0.7);
+    --box-border: rgba(14, 165, 233, 0.2);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --accent: #0284c7;
+    --table-header: #e0f2fe;
+}
+
+body.dark-mode {
+    /*تم تاریک */
+    --bg-1: #0f172a; 
+    --bg-2: #1e293b;
+    --sidebar-bg: rgba(30, 41, 59, 0.7);
+    --box-bg: rgba(255, 255, 255, 0.03);
+    --box-border: rgba(255, 255, 255, 0.08);
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --accent: #feb026;
+    --table-header: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Vazirmatn', sans-serif; 
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    color: var(--text-main); transition: 0.5s ease;
+}
+
+.dashboard-wrapper { display: flex; min-height: 100vh; }
+
+/* دکمه تم */
+#theme-toggle {
+    position: fixed; top: 12px; left: 20px; cursor: pointer;
+    background: var(--box-bg); border: 1px solid var(--box-border);
+    padding: 10px 14px; border-radius: 12px; backdrop-filter: blur(10px);
+    color: var(--text-main); z-index: 1000; transition: 0.3s;
+}
+#theme-toggle:hover { transform: scale(1.05); }
+
+/* سایدبار */
+.sidebar {
+    width: 260px; background: var(--sidebar-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid var(--box-border); padding: 30px 15px; display: flex; flex-direction: column;
+}
+.logo-section { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    font-size: 16px; 
+    font-weight: bold; 
+    color: var(--accent); 
+    margin-bottom: 40px; 
+}
+
+.university-logo {
+    width: 35px; 
+    height: auto; 
+    object-fit: contain;
+}
+.menu { display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+.menu-item { display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--text-muted); text-decoration: none; border-radius: 12px; font-size: 14px; transition: 0.3s; }
+.menu-item:hover, .menu-item.active { background: rgba(254, 176, 38, 0.1); color: var(--accent); }
+.menu-item.logout { margin-top: auto; color: #ef4444; }
+
+/* محتوا */
+.main-content { flex-grow: 1; padding: 40px; }
+.main-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--box-border); padding-bottom: 20px; margin-bottom: 30px; }
+.main-header h1 { margin: 0; font-size: 22px; }
+.user-profile { display: flex; align-items: center; gap: 15px; }
+.avatar-icon { font-size: 35px; color: var(--text-muted); }
+.user-role-badge { background: var(--accent); color: white; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: bold; }
+
+/* کارت‌ها */
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.dash-card { background: var(--box-bg); border: 1px solid var(--box-border); padding: 25px; border-radius: 20px; backdrop-filter: blur(10px); }
+.dash-card h3 { margin: 0 0 15px 0; font-size: 15px; color: var(--text-muted); }
+.card-value { font-size: 26px; font-weight: bold; margin-bottom: 10px; }
+.wide-card { width: 100%; box-sizing: border-box; }
+
+/* فرم افزودن درس */
+.add-course-form { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 15px; }
+.add-course-form input, .add-course-form select {
+    padding: 10px 15px; background: var(--sidebar-bg); border: 1px solid var(--box-border);
+    border-radius: 10px; color: var(--text-main); font-family: 'Vazirmatn'; outline: none; flex: 1; min-width: 150px;
+}
+.submit-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-family: 'Vazirmatn'; font-weight: bold; transition: 0.3s; }
+.submit-btn:hover { opacity: 0.9; }
+
+/* جدول داده‌ها */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: right; font-size: 14px; }
+.data-table th, .data-table td { padding: 12px 15px; border-bottom: 1px solid var(--box-border); }
+.data-table th { background: var(--table-header); color: var(--text-muted); }
+.delete-btn { background: #ef4444; color: white; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-family: 'Vazirmatn'; }
+
+/* بج‌ها */
+.badge-live { color: #10b981; font-weight: bold; }
+.badge-virtual { color: #3b82f6; font-weight: bold; }
+.action-btn { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 8px 15px; border-radius: 8px; cursor: pointer; font-family: 'Vazirmatn'; }
+/* استایل تب‌ها */
+.tabs-container {
+    display: flex; gap: 10px; margin-bottom: 20px;
+}
+.tab-btn {
+    background: var(--box-bg); border: 1px solid var(--box-border);
+    color: var(--text-muted); padding: 12px 20px; border-radius: 12px;
+    cursor: pointer; font-family: 'Vazirmatn'; font-size: 14px; transition: 0.3s;
+}
+.tab-btn:hover, .tab-btn.active {
+    background: var(--accent); color: white; border-color: var(--accent);
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+}
+
+.tab-content { display: none; }
+.tab-content.active-content { display: block; }
+
+/* دکمه‌های ثبت حضور */
+.presence-btn {
+    border: none; padding: 8px 15px; border-radius: 8px;
+    font-family: 'Vazirmatn'; font-size: 13px; font-weight: bold;
+    cursor: pointer; transition: 0.3s; color: white;
+}
+.presence-btn.live-btn { background: #eab308; box-shadow: 0 4px 10px rgba(234, 179, 8, 0.2); }
+.presence-btn.live-btn:hover { background: #ca8a04; }
+
+.presence-btn.virtual-btn { background: #3b82f6; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2); }
+.presence-btn.virtual-btn:hover { background: #2563eb; }
+
+/* استایل وضعیت موفقیت */
+.presence-success {
+    background: rgba(16, 185, 129, 0.1); color: #10b981;
+    border: 1px solid #10b981; padding: 8px 15px; border-radius: 8px;
+    font-family: 'Vazirmatn'; font-size: 13px; font-weight: bold; display: inline-block;
+}
+.class-link { color: var(--accent); text-decoration: none; font-weight: bold; }
+.class-link:hover { text-decoration: underline; }
+/* استایل بج وضعیت دانشجویان */
+.status-badge {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    border: 1px solid var(--box-border);
+}
+
+body:not(.dark-mode) .status-badge {
+    background: #ffffff;
+    color: var(--text-main);
+}
+
+#teacherMenuItems {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+.card-icon {
+    position: absolute; left: 20px; top: 25px; font-size: 40px; color: rgba(254, 176, 38, 0.15);
+}
+body.dark-mode .card-icon { color: rgba(254, 176, 38, 0.15); }
+body:not(.dark-mode) .card-icon { color: rgba(2, 132, 199, 0.15); }
+/* استایل‌های تکمیلی فرم افزودن درس دستی */
+.add-course-form input {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-1);
+    border: 1px solid var(--box-border);
+    border-radius: 8px;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    font-family: 'Vazirmatn';
+    font-size: 13px;
+}
+
+.add-course-form .submit-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--accent);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Vazirmatn';
+    transition: 0.3s;
+}
+
+.add-course-form .submit-btn:hover {
+    opacity: 0.9;
+}
+
+/* افکت هاور زون آپلود اکسل */
+.excel-upload-zone:hover {
+    border-color: var(--accent) !important;
+    background: rgba(254, 176, 38, 0.05) !important;
+}

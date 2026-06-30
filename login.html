@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود و ثبت‌نام | سامانه حضور و غیاب اساتید</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- دکمه تغییر تم -->
+    <div id="theme-toggle">
+        <i id="theme-icon" class="fas fa-moon"></i>
+    </div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h2 id="formTitle">سامانه حضور و غیاب اساتید</h2>
+            <p class="subtitle" id="formSubtitle">لطفاً اطلاعات ورود خود را وارد کنید</p>
+
+            <form id="authForm" onsubmit="handleAuth(event)">
+                
+                <!-- فیلد نام کامل (فقط برای ثبت‌نام) -->
+                <div class="input-group signup-field" style="display: none;">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="fullName" placeholder="نام و نام خانوادگی">
+                </div>
+                
+                <!-- فیلد کد ملی (مشترک) -->
+                <div class="input-group">
+                    <i class="fas fa-id-card"></i>
+                    <input type="text" id="nationalId" placeholder="کد ملی" required maxlength="10">
+                </div>
+
+                <!-- فیلد ایمیل دانشگاهی (فقط برای ثبت‌نام) -->
+                <div class="input-group signup-field" style="display: none;">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="universityEmail" placeholder="ایمیل دانشگاهی (iau.ac.ir)">
+                </div>
+
+                <!-- فیلد رمز عبور (مشترک) -->
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="رمز عبور" required>
+                </div>
+
+                <!-- فیلد نقش کاربری (فقط برای ورود) -->
+                <div class="input-group login-field">
+                    <i class="fas fa-user-shield"></i>
+                    <select id="userRole">
+                        <option value="" disabled selected>انتخاب نقش کاربری...</option>
+                        <option value="teacher">استاد</option>
+                        <option value="admin">ادمین سایت</option>
+                        <option value="support">پشتیبان سامانه</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="login-btn" id="submitBtn">ورود به پنل کاربری</button>
+                
+            </form>
+
+            <!-- بخش جابجایی بین ورود و ثبت‌نام -->
+            <div class="toggle-auth">
+                <p id="toggleText">استاد جدید هستید؟ <a href="#" onclick="toggleAuthMode(event)">ثبت‌نام در سامانه</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

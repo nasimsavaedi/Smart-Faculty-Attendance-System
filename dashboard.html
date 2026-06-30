@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد سامانه حضور و غیاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dark-mode">
+
+    <div id="theme-toggle">
+        <i id="theme-icon" class="fas fa-sun"></i>
+    </div>
+
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar">
+            <div class="logo-section">
+                <img src="iau-logo.png" alt="لوگو دانشگاه آزاد" class="university-logo">
+                <span>سامانه اساتید</span>
+            </div>
+            <nav class="menu">
+                <a href="#" id="menu-main" class="menu-item active" onclick="showSubPage('main-dashboard')"><i class="fas fa-th-large"></i> میز کار اصلی</a>
+                
+                <div id="teacherMenuItems" style="display: none;">
+                    <a href="#" id="menu-courses" class="menu-item" onclick="showSubPage('courses-page')"><i class="fas fa-graduation-cap"></i> مدیریت دروس ارائه شده</a>
+                </div>
+
+                <a href="login.html" class="menu-item logout"><i class="fas fa-sign-out-alt"></i> خروج از سامانه</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="main-header">
+                <div class="welcome-text">
+                    <h1 id="welcomeMessage">در حال بارگذاری...</h1>
+                    <p>به سامانه هوشمند مدیریت کلاس‌ها خوش آمدید.</p>
+                </div>
+                <div class="user-profile">
+                    <span class="user-role-badge" id="roleBadge">نقش</span>
+                    <i class="fas fa-user-circle avatar-icon"></i>
+                </div>
+            </header>
+
+            <div id="main-dashboard" class="sub-page">
+                
+                <div id="teacherSection" class="role-panel" style="display: none;">
+                    <div class="tabs-container">
+                        <button class="tab-btn active" onclick="switchTab('live-classes')"><i class="fas fa-users"></i> کلاس‌های حضوری (مکان‌محور)</button>
+                        <button class="tab-btn" onclick="switchTab('virtual-classes')"><i class="fas fa-laptop-house"></i> کلاس‌های مجازی (IP محور)</button>
+                    </div>
+
+                    <div id="live-classes" class="tab-content active-content">
+                        <div class="dash-card wide-card">
+                            <h3><i class="fas fa-map-marker-alt"></i> کلاس‌های حضوری امروز (نیاز به تایید لوکیشن دانشگاه)</h3>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>نام درس</th>
+                                        <th>سکشن</th>
+                                        <th>ساعت</th>
+                                        <th>ساختمان / کلاس</th>
+                                        <th>وضعیت حضور</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>مهندسی نرم‌افزار</td>
+                                        <td>۱۰۲</td>
+                                        <td>۰۸:۰۰ - ۱۰:۰۰</td>
+                                        <td>دانشکده فنی - کلاس ۲۰۴</td>
+                                        <td>
+                                            <button class="presence-btn live-btn" onclick="checkLocation(this)"><i class="fas fa-location-arrow"></i> ثبت حضور با لوکیشن</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="virtual-classes" class="tab-content">
+                        <div class="dash-card wide-card">
+                            <h3><i class="fas fa-network-wired"></i> کلاس‌های مجازی امروز (تایید خودکار از طریق IP سامانه)</h3>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>نام درس</th>
+                                        <th>سکشن</th>
+                                        <th>ساعت</th>
+                                        <th>لینک کلاس</th>
+                                        <th>وضعیت حضور</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>شبکه‌های کامپیوتری</td>
+                                        <td>۴۰۱</td>
+                                        <td>۱۰:۳۰ - ۱۲:۳۰</td>
+                                        <td><a href="#" class="class-link">ورود به وادانا <i class="fas fa-external-link-alt"></i></a></td>
+                                        <td>
+                                            <button class="presence-btn virtual-btn" onclick="checkIP(this)"><i class="fas fa-shield-alt"></i> بررسی IP و ثبت حضور</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="adminSection" class="role-panel" style="display: none;">
+                    
+                    <div class="dashboard-grid" style="margin-bottom: 25px;">
+                        <div class="dash-card">
+                            <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                            <h3>کل اساتید فعال</h3>
+                            <div class="card-value">۴۲ استاد</div>
+                            <p class="card-desc">۳ استاد جدید در انتظار تایید</p>
+                        </div>
+                        <div class="dash-card">
+                            <div class="card-icon"><i class="fas fa-percentage"></i></div>
+                            <h3>نرخ حضور امروز</h3>
+                            <div class="card-value">۹۴٪</div>
+                            <p class="card-desc">۴ کلاس غیبت بدون هماهنگی</p>
+                        </div>
+                        <div class="dash-card">
+                            <div class="card-icon"><i class="fas fa-door-open"></i></div>
+                            <h3>کلاس‌های فعال هم‌اکنون</h3>
+                            <div class="card-value">۱۲ کلاس</div>
+                            <p class="card-desc">۸ حضوری | ۴ مجازی</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-flex-container" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        
+                        <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px;">
+                            
+                            <div class="dash-card" style="border: 1px dashed var(--accent);">
+                                <h3><i class="fas fa-file-excel"></i> وارد کردن دروس از آموزشیار (Import Excel)</h3>
+                                <p class="card-desc" style="margin-bottom: 15px;">خروجی اکسل دروس و سکشن‌ها را از آموزشیار گرفته و اینجا آپلود کنید.</p>
+                                <div class="excel-upload-zone" style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 10px; text-align: center; border: 2px dashed rgba(254, 176, 38, 0.3); cursor: pointer;" onclick="document.getElementById('excelFile').click()">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size: 30px; color: var(--accent); margin-bottom: 10px;"></i>
+                                    <p style="font-size: 13px; margin: 0;">انتخاب فایل اکسل دروس (.xlsx)</p>
+                                    <input type="file" id="excelFile" accept=".xlsx, .xls" style="display: none;" onchange="alert('فایل اکسل با موفقیت پردازش شد و دروس و سکشن‌های جدید به سامانه اضافه شدند.')">
+                                </div>
+                            </div>
+                            
+                            <div class="dash-card">
+                                <h3><i class="fas fa-map-marked-alt"></i> تنظیمات محدوده جغرافیایی دانشگاه (GPS)</h3>
+                                <form class="add-course-form" onsubmit="alert('مختصات جدید دانشگاه با موفقیت در سیستم ذخیره شد.'); event.preventDefault();">
+                                    <input type="text" placeholder="طول جغرافیایی (Latitude)" value="35.6892" required>
+                                    <input type="text" placeholder="عرض جغرافیایی (Longitude)" value="51.3890" required>
+                                    <input type="number" placeholder="شعاع مجاز (متر)" value="200" required>
+                                    <button type="submit" class="submit-btn" style="background-color: #ef4444;">ذخیره تنظیمات GPS</button>
+                                </form>
+                            </div>
+
+                        </div>
+
+                        <div class="dash-card" style="flex: 1.5; min-width: 350px;">
+                            <h3><i class="fas fa-eye"></i> مانیتورینگ زنده کلاس‌های امروز</h3>
+                            <table class="data-table" style="font-size: 13px; margin-top: 15px;">
+                                <thead>
+                                    <tr>
+                                        <th>استاد</th>
+                                        <th>درس (سکشن)</th>
+                                        <th>نوع</th>
+                                        <th>وضعیت ورود</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>دکتر لویمی</td>
+                                        <td>هوش مصنوعی (۱۰۱)</td>
+                                        <td><span class="badge-live" style="background: rgba(59,130,246,0.1); color: #3b82f6; padding: 2px 6px; border-radius: 4px;">حضوری</span></td>
+                                        <td><span style="color: #10b981; font-weight: bold;"><i class="fas fa-check-circle"></i> حاضر (لوکیشن تایید شد)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>دکتر صباغ</td>
+                                        <td>پایگاه داده (۳۰۲)</td>
+                                        <td><span class="badge-virtual" style="background: rgba(16,185,129,0.1); color: #10b981; padding: 2px 6px; border-radius: 4px;">مجازی</span></td>
+                                        <td><span style="color: #10b981; font-weight: bold;"><i class="fas fa-check-circle"></i> حاضر (IP سازمان)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="supportSection" class="role-panel" style="display: none;">
+    
+    <div class="dashboard-grid" style="margin-bottom: 25px;">
+        <div class="dash-card">
+            <div class="card-icon"><i class="fas fa-ticket-alt"></i></div>
+            <h3>تیکت‌های در انتظار بررسی</h3>
+            <div class="card-value" style="color: #f59e0b;">۲ تیکت</div>
+            <p class="card-desc">میانگین زمان پاسخ: ۵ دقیقه</p>
+        </div>
+        <div class="dash-card">
+            <div class="card-icon"><i class="fas fa-server"></i></div>
+            <h3>وضعیت سرور کلاس‌های مجازی</h3>
+            <div class="card-value" style="color: #10b981;">پایدار (Online)</div>
+            <p class="card-desc">پینگ سرور وادانا: 45ms</p>
+        </div>
+    </div>
+
+    <div class="support-flex-container" style="display: flex; gap: 20px; flex-wrap: wrap;">
+        
+        <div class="dash-card" style="flex: 1.5; min-width: 350px;">
+            <h3><i class="fas fa-comments"></i> مرکز تیکت‌ها و درخواست‌های اساتید</h3>
+            <div class="ticket-box" style="margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
+                
+                <div class="ticket-item" style="background: rgba(255,255,255,0.02); padding: 15px; border-radius: 12px; border: 1px solid var(--box-border);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <strong style="color: var(--accent);">دکتر لویمی (استاد)</strong>
+                        <span style="font-size: 11px; background: rgba(239,68,68,0.1); color: #ef4444; padding: 2px 8px; border-radius: 4px;">فوری</span>
+                    </div>
+                    <p style="font-size: 13px; margin: 0 0 10px 0; color: var(--text-muted);">سلام، من در کلاس حضوری ۲۰۴ دانشکده فنی هستم اما سیستم لوکیشن من رو تایید نمی‌کنه و خطای محدوده میده. لطفاً بررسی کنید کلاس ساعت ۸ من از دست نره.</p>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" placeholder="پاسخ به دکتر لویمی..." style="flex: 1; padding: 8px; background: var(--bg-1); border: 1px solid var(--box-border); border-radius: 6px; color: var(--text-main); font-family: 'Vazirmatn'; font-size: 12px;">
+                        <button class="submit-btn" style="padding: 6px 15px; font-size: 12px; width: auto;" onclick="alert('پاسخ شما برای استاد ارسال شد.')">ارسال پاسخ</button>
+                    </div>
+                </div>
+
+                <div class="ticket-item" style="background: rgba(255,255,255,0.02); padding: 15px; border-radius: 12px; border: 1px solid var(--box-border);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <strong style="color: var(--accent);">دکتر رسمی (استاد)</strong>
+                        <span style="font-size: 11px; background: rgba(59,130,246,0.1); color: #3b82f6; padding: 2px 8px; border-radius: 4px;">معمولی</span>
+                    </div>
+                    <p style="font-size: 13px; margin: 0 0 10px 0; color: var(--text-muted);">درخواست بررسی وضعیت شبکه و خطای ارتباط با سرور وادانا در سکشن ۴۰۱ شبکه‌های کامپیوتری.</p>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" placeholder="پاسخ به دکتر رسمی..." style="flex: 1; padding: 8px; background: var(--bg-1); border: 1px solid var(--box-border); border-radius: 6px; color: var(--text-main); font-family: 'Vazirmatn'; font-size: 12px;">
+                        <button class="submit-btn" style="padding: 6px 15px; font-size: 12px; width: auto;" onclick="alert('پاسخ ارسال شد.')">ارسال پاسخ</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="dash-card" style="flex: 1; min-width: 300px;">
+            <h3><i class="fas fa-bolt"></i> ابزارهای عیب‌یابی سریع پورتال</h3>
+            <p class="card-desc" style="margin-bottom: 15px;">پشتیبان می‌تواند در صورت لزوم، دسترسی‌های موقت یا اضطراری صادر کند.</p>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+                <button class="action-btn" style="text-align: right; width: 100%; border-color: #10b981; color: #10b981;" onclick="alert('تایید اضطراری لوکیشن برای نیم ساعت آینده فعال شد.')">
+                    <i class="fas fa-map-pin"></i> تایید اضطراری لوکیشن (رفع مشکل GPS)
+                </button>
+                <button class="action-btn" style="text-align: right; width: 100%;" onclick="alert('وضعیت گیت‌وی بررسی شد. پورتال بدون مشکل متصل است.')">
+                    <i class="fas fa-network-wired"></i> تست اتصال سرور کلاس‌های مجازی
+                </button>
+                <button class="action-btn" style="text-align: right; width: 100%; border-color: #ef4444; color: #ef4444;" onclick="alert('گزارش باگ‌ها برای ادمین سایت ارسال شد.')">
+                    <i class="fas fa-bug"></i> ارسال گزارش خطا به ادمین سیستم
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+            </div>
+
+            <div id="courses-page" class="sub-page" style="display: none;">
+                <div class="admin-flex-container" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    
+                    <div class="dash-card" style="flex: 1.5; min-width: 350px;">
+                        <h3><i class="fas fa-graduation-cap"></i> لیست دروس ارائه شده شما در این ترم</h3>
+                        <table class="data-table" style="margin-top: 15px;">
+                            <thead>
+                                <tr>
+                                    <th>نام درس</th>
+                                    <th>سکشن</th>
+                                    <th>ساعت برگزاری</th>
+                                    <th>نوع کلاس</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coursesTableBody">
+                                <tr>
+                                    <td>مهندسی نرم‌افزار</td>
+                                    <td>۱۰۲</td>
+                                    <td>۰۸:۰۰ - ۱۰:۰۰</td>
+                                    <td>حضوری</td>
+                                </tr>
+                                <tr>
+                                    <td>شبکه‌های کامپیوتری</td>
+                                    <td>۴۰۱</td>
+                                    <td>۱۰:۳۰ - ۱۲:۳۰</td>
+                                    <td>مجازی</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="dash-card" style="flex: 1; min-width: 300px;">
+                        <h3><i class="fas fa-plus-circle"></i> تعریف و اضافه کردن دستی درس</h3>
+                        <p class="card-desc" style="margin-bottom: 15px;">در صورت عدم وجود درس در لیست، مشخصات آن را دستی وارد کنید.</p>
+                        <form class="add-course-form" onsubmit="addCustomCourse(event)">
+                            <input type="text" id="newCourseName" placeholder="نام درس (مثلا: هوش مصنوعی)" required>
+                            <input type="text" id="newCourseSection" placeholder="شماره سکشن (مثلا: ۳۰۵)" required>
+                            <input type="text" id="newCourseTime" placeholder="ساعت برگزاری (مثلا: ۱۴:۰۰ - ۱۶:۰۰)" required>
+                            <select id="newCourseType" style="width: 100%; padding: 10px; background: var(--bg-1); border: 1px solid var(--box-border); border-radius: 8px; color: var(--text-main); margin-bottom: 15px; font-family: 'Vazirmatn';">
+                                <option value="حضوری">حضوری (مکان‌محور)</option>
+                                <option value="مجازی">مجازی (IP محور)</option>
+                            </select>
+                            <button type="submit" class="submit-btn">افزودن درس به لیست</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // دکمه تم
+        const toggle = document.getElementById('theme-toggle');
+        const icon = document.getElementById('theme-icon');
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.remove('dark-mode');
+            icon.className = 'fas fa-moon';
+        } else {
+            document.body.classList.add('dark-mode');
+            icon.className = 'fas fa-sun';
+        }
+
+        toggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // مدیریت نقش‌ها از URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role') || 'teacher'; 
+
+        if (role === 'teacher') {
+            document.getElementById('welcomeMessage').innerText = 'خوش آمدید، استاد گرامی';
+            document.getElementById('roleBadge').innerText = 'استاد';
+            document.getElementById('teacherSection').style.display = 'block';
+            document.getElementById('teacherMenuItems').style.display = 'block';
+        } else if (role === 'admin') {
+            document.getElementById('welcomeMessage').innerText = 'خوش آمدید، مدیر محترم سیستم';
+            document.getElementById('roleBadge').innerText = 'مدیر سایت';
+            document.getElementById('roleBadge').style.backgroundColor = '#ef4444';
+            document.getElementById('adminSection').style.display = 'block';
+        } else if (role === 'support') {
+            document.getElementById('welcomeMessage').innerText = 'خوش آمدید، پشتیبان سیستم';
+            document.getElementById('roleBadge').innerText = 'پشتیبان';
+            document.getElementById('roleBadge').style.backgroundColor = '#10b981';
+            document.getElementById('supportSection').style.display = 'block';
+        }
+
+        // تابع سوئیچ بین زیرصفحات اصلی و مدیریت دروس
+        function showSubPage(pageId) {
+            document.querySelectorAll('.sub-page').forEach(page => page.style.display = 'none');
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(pageId).style.display = 'block';
+            
+            if(pageId === 'main-dashboard') document.getElementById('menu-main').classList.add('active');
+            if(pageId === 'courses-page') document.getElementById('menu-courses').classList.add('active');
+        }
+
+        // تابع اضافه کردن دستی درس توسط استاد
+        function addCustomCourse(event) {
+            event.preventDefault();
+            const name = document.getElementById('newCourseName').value;
+            const section = document.getElementById('newCourseSection').value;
+            const time = document.getElementById('newCourseTime').value;
+            const type = document.getElementById('newCourseType').value;
+
+            const tbody = document.getElementById('coursesTableBody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${name}</td>
+                <td>${section}</td>
+                <td>${time}</td>
+                <td>${type}</td>
+            `;
+            tbody.appendChild(row);
+
+            alert(`درس "${name}" با موفقیت به لیست دروس شما اضافه شد.`);
+            document.getElementById('newCourseName').value = '';
+            document.getElementById('newCourseSection').value = '';
+            document.getElementById('newCourseTime').value = '';
+        }
+
+        // تابع تب‌ها
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active-content'));
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active-content');
+        }
+
+        // بررسی لوکیشن
+        function checkLocation(button) {
+            if (navigator.geolocation) {
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال دریافت موقعیت...';
+                navigator.geolocation.getCurrentPosition((position) => {
+                    setTimeout(() => {
+                        button.className = "presence-success";
+                        button.innerHTML = '<i class="fas fa-check-circle"></i> حضور تایید شد (محدوده دانشگاه)';
+                        button.disabled = true;
+                    }, 1500);
+                }, (error) => {
+                    alert("خطا در تایید لوکیشن!");
+                    button.innerHTML = '<i class="fas fa-location-arrow"></i> تلاش مجدد';
+                });
+            }
+        }
+
+        // بررسی IP
+        function checkIP(button) {
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال بررسی IP شبکه...';
+            setTimeout(() => {
+                const mockIP = "192.168.43.105";
+                button.className = "presence-success";
+                button.innerHTML = `<i class="fas fa-check-circle"></i> تایید شد (IP: ${mockIP})`;
+                button.disabled = true;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
